@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MicroBaked – Discover Local Micro Bakeries Near You</title>
+  <meta name="description" content="MicroBaked is the nationwide directory for micro bakeries. Discover local sourdough, cookies, cakes & more — or list your bakery free.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fbf4ea;          /* warm bakery paper */
+      --bg-2:#f5ecdf;        /* section */
+      --ink:#2c2018;         /* dark cocoa */
+      --ink-2:#594a42;       /* mocha */
+      --brand:#4b3528;       /* button fill */
+      --brand-ink:#fff;      /* button text */
+      --ring:rgba(75,53,40,.35);
+      --card:#ffffff;
+      --accent:#caa27d;      /* crust */
+      --featured:#ffe8b0;    /* highlighted listing */
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+    .logo{font-weight:800;letter-spacing:.2px}
+    .logo b{background:linear-gradient(90deg,#6b4b39,#4b3528);-webkit-background-clip:text;background-clip:text;color:transparent}
+    nav{display:flex;gap:12px}
+    .btn{appearance:none;border:none;background:var(--brand);color:var(--brand-ink);padding:12px 16px;border-radius:12px;font-weight:600;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+    .btn.secondary{background:transparent;color:var(--ink);border:2px solid var(--ink);}
+    .btn:focus{outline:3px solid var(--ring);outline-offset:2px}
+    .hero{padding:40px 0}
+    .hero h1{font-size:42px;line-height:1.1;margin:8px 0 12px}
+    .hero p{color:var(--ink-2);max-width:720px;margin:0 0 18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+    .section{padding:36px 0}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .card{background:var(--card);border-radius:16px;padding:20px;border:1px solid #e9dfd4;box-shadow:0 6px 20px rgba(0,0,0,.04)}
+    h2{margin:0 0 10px;font-size:24px}
+    h3{margin:8px 0 8px;font-size:18px}
+    ul{margin:8px 0 0 18px}
+
+    /* Directory */
+    .dir{background:var(--bg-2)}
+    .filters{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin:14px 0}
+    .search{display:flex;gap:10px}
+    .search input[type="search"]{width:100%;padding:12px 14px;border:1px solid #e0d5c7;border-radius:12px;background:#fff}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{border:1px solid #e0d5c7;background:#fff;border-radius:999px;padding:8px 12px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+    .chip input{accent-color:#6b4b39}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .listing{background:var(--card);border-radius:16px;border:1px solid #eadfce;overflow:hidden;display:flex;flex-direction:column}
+    .listing .thumb{aspect-ratio:16/10;background:#eee}
+    .listing .body{padding:14px}
+    .listing .meta{font-size:13px;color:var(--ink-2)}
+    .badge{display:inline-block;background:var(--accent);color:#24160f;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700}
+    .featured{background:var(--featured);border-color:#f3d689}
+    .actions{margin-top:auto;padding:12px 14px;display:flex;gap:10px}
+    .btn.small{padding:8px 10px;border-radius:10px;font-size:14px}
+
+    /* Footer/email */
+    .emailblock{display:flex;gap:10px;flex-wrap:wrap}
+    .emailblock input{flex:1;min-width:240px;padding:12px 14px;border:1px solid #e0d5c7;border-radius:12px;background:#fff}
+
+    footer{padding:36px 0;color:var(--ink-2)}
+
+    /* Modal */
+    dialog{border:none;border-radius:16px;max-width:640px;width:96%;padding:0;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+    dialog::backdrop{background:rgba(0,0,0,.3)}
+    .modal-head{padding:18px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+    .modal-body{padding:20px}
+    .modal-body form{display:grid;gap:12px}
+    .modal-body label{font-weight:600}
+    .modal-body input, .modal-body select, .modal-body textarea{padding:12px;border:1px solid #e0d5c7;border-radius:12px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .split{grid-template-columns:1fr}
+      .hero h1{font-size:36px}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns:1fr}
+      .hero h1{font-size:30px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo" aria-label="MicroBaked logo">
+        <span>Micro</span><b>Baked</b>.com
+      </div>
+      <nav>
+        <button class="btn secondary" onclick="document.getElementById('dir').scrollIntoView({behavior:'smooth'});">Browse Bakeries</button>
+        <button class="btn" id="open-listing">Get Your Bakery Listed Free</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Discover Local Micro Bakeries Near You</h1>
+      <p>The nationwide directory for sourdough artists, cookie crafters, and homegrown bakers. Handmade. Fresh. Delivered by your neighbors.</p>
+      <div class="cta">
+        <button class="btn" onclick="document.getElementById('dir').scrollIntoView({behavior:'smooth'});">Browse Bakeries</button>
+        <button class="btn secondary" id="open-listing-hero">Get Your Bakery Listed Free</button>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div class="card">
+        <h2>How It Works</h2>
+        <ol>
+          <li><strong>Find a Local Bakery</strong> — Search by city or zip code</li>
+          <li><strong>Follow &amp; Order</strong> — Visit their Instagram, website, or DM to order</li>
+          <li><strong>Taste the Magic</strong> — Pickup or get local delivery</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>For Bakers</h2>
+        <p><strong>Got a home bakery?</strong> Join MicroBaked for free.</p>
+        <ul>
+          <li>Get discovered by locals looking for fresh bread and treats</li>
+          <li>Free basic listing, or upgrade to tools to take orders &amp; send emails</li>
+          <li>Built for home-based bakers, market pros, and weekend cookie hustlers</li>
+        </ul>
+        <div style="margin-top:12px"><button class="btn" id="open-listing-cta">Get Listed Now</button></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="dir" class="section dir">
+    <div class="container">
+      <h2 style="margin:0 0 6px">Browse Bakeries</h2>
+      <p class="meta" style="margin:0 0 12px;color:var(--ink-2)">Search by city or filter by what you crave.</p>
+      <div class="filters">
+        <div class="search">
+          <input id="q" type="search" placeholder="Search city, bakery, or zip…" aria-label="Search" />
+          <button class="btn" id="clear">Clear</button>
+        </div>
+        <div class="chips" aria-label="Filters">
+          <label class="chip"><input type="checkbox" value="Bread"> Bread</label>
+          <label class="chip"><input type="checkbox" value="Cookies"> Cookies</label>
+          <label class="chip"><input type="checkbox" value="Cakes"> Cakes</label>
+          <label class="chip"><input type="checkbox" value="Gluten-Free"> Gluten‑Free</label>
+          <label class="chip"><input type="checkbox" value="Vegan"> Vegan</label>
+        </div>
+      </div>
+
+      <div id="grid" class="grid" role="list"></div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section card">
+      <h2>Get the Weekly Breadletter</h2>
+      <p class="meta">Discover the best microbakeries in your city. No spam — just fresh finds.</p>
+      <form class="emailblock" id="emailForm" action="#" method="post">
+        <!-- Replace this with your Mailchimp/ConvertKit form action -->
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <button class="btn" type="submit">Notify Me When We Launch Near Me</button>
+      </form>
+      <p id="emailThanks" class="meta" style="display:none;margin-top:8px;color:green">Thanks! You'll hear from us soon. ✅</p>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="meta">© <span id="year"></span> MicroBaked. Built with love for small-batch baking.</div>
+    </div>
+  </footer>
+
+  <!-- Modal: Get Listed Form (swap to Tally/Typeform/Google Form link later) -->
+  <dialog id="listingModal" aria-labelledby="listingTitle">
+    <div class="modal-head">
+      <h3 id="listingTitle" style="margin:0">List Your Bakery — Free</h3>
+      <button class="btn secondary" onclick="listingModal.close()">Close</button>
+    </div>
+    <div class="modal-body">
+      <form id="listForm">
+        <!-- If you prefer a hosted form, replace this entire form with an <iframe> to Tally/Typeform. -->
+        <label for="bname">Bakery name</label>
+        <input id="bname" name="bname" required placeholder="e.g., Riverbend Sourdough"/>
+        <label for="city">City</label>
+        <input id="city" name="city" required placeholder="City, State"/>
+        <label for="zip">ZIP code</label>
+        <input id="zip" name="zip" pattern="\d{5}" placeholder="94110"/>
+        <label for="tags">What do you bake?</label>
+        <select id="tags" name="tags" multiple>
+          <option>Bread</option><option>Cookies</option><option>Cakes</option>
+          <option>Gluten-Free</option><option>Vegan</option>
+        </select>
+        <label for="ig">Instagram URL (or website)</label>
+        <input id="ig" name="ig" type="url" placeholder="https://instagram.com/yourbakery"/>
+        <label for="about">Short bio</label>
+        <textarea id="about" name="about" rows="3" placeholder="Tell customers what makes your bakes special…"></textarea>
+        <button class="btn" type="submit">Submit Listing</button>
+        <p class="meta" style="margin:8px 0 0">We review new submissions daily. You'll get a confirmation by email.</p>
+      </form>
+      <p id="listThanks" style="display:none;color:green;font-weight:600">Thanks! Your listing was received. We'll email you once it's live. ✅</p>
+    </div>
+  </dialog>
+
+  <script>
+    // Sample bakery data (replace with Airtable/Sheets or WordPress later)
+    const bakeries = [
+      { id:1, name:"Riverbend Sourdough", city:"Portland, OR", zip:"97214", tags:["Bread"], ig:"https://instagram.com/riverbendsd", img:"https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?q=80&w=1200&auto=format&fit=crop", featured:true },
+      { id:2, name:"Crumb & Glow Cookies", city:"Austin, TX", zip:"78704", tags:["Cookies"], ig:"https://instagram.com/crumbglow", img:"https://images.unsplash.com/photo-1606313564200-e75d5e30476e?q=80&w=1200&auto=format&fit=crop" },
+      { id:3, name:"Golden Mile Bakes", city:"San Rafael, CA", zip:"94901", tags:["Bread","Gluten-Free"], ig:"https://instagram.com/goldenmilebakes", img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=1200&auto=format&fit=crop", featured:true },
+      { id:4, name:"Lilac Crumb Cakes", city:"Chicago, IL", zip:"60657", tags:["Cakes"], ig:"https://instagram.com/lilaccrumb", img:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=1200&auto=format&fit=crop" },
+      { id:5, name:"Viva Vegan Bakes", city:"Seattle, WA", zip:"98103", tags:["Vegan","Cookies"], ig:"https://instagram.com/vivaveganbakes", img:"https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1200&auto=format&fit=crop" },
+      { id:6, name:"Sunset Levain", city:"Los Angeles, CA", zip:"90026", tags:["Bread"], ig:"https://instagram.com/sunsetlevain", img:"https://images.unsplash.com/photo-1514511547115-c9c2e41f0f37?q=80&w=1200&auto=format&fit=crop" }
+    ];
+
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const clearBtn = document.getElementById('clear');
+
+    const chipValues = () => Array.from(document.querySelectorAll('.chip input:checked')).map(i=>i.value);
+
+    function render(list){
+      grid.innerHTML = '';
+      if(!list.length){
+        grid.innerHTML = '<div class="card" style="grid-column:1/-1">No bakeries found. Try clearing filters.</div>';
+        return;
+      }
+      list.forEach(b => {
+        const card = document.createElement('article');
+        card.className = 'listing' + (b.featured ? ' featured' : '');
+        card.setAttribute('role','listitem');
+        card.innerHTML = `
+          <img class="thumb" alt="${b.name}" src="${b.img}" loading="lazy"/>
+          <div class="body">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <h3 style="margin:0">${b.name}</h3>
+              ${b.featured ? '<span class="badge" title="Featured">Featured</span>' : ''}
+            </div>
+            <div class="meta">${b.city} • ${b.tags.join(', ')}</div>
+          </div>
+          <div class="actions">
+            <a class="btn small secondary" href="${b.ig}" target="_blank" rel="noopener">Instagram</a>
+            <button class="btn small" onclick="alert('Coming soon: profile pages!')">View Profile</button>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function applyFilters(){
+      const term = q.value.trim().toLowerCase();
+      const tags = chipValues();
+      let out = bakeries.filter(b => {
+        const t = (b.name + ' ' + b.city + ' ' + b.zip).toLowerCase();
+        const termOk = !term || t.includes(term);
+        const tagsOk = !tags.length || tags.every(tag => b.tags.includes(tag));
+        return termOk && tagsOk;
+      });
+      // featured first
+      out = out.sort((a,b)=> (b.featured?1:0) - (a.featured?1:0));
+      render(out);
+    }
+
+    q.addEventListener('input', applyFilters);
+    document.querySelectorAll('.chip input').forEach(i=>i.addEventListener('change', applyFilters));
+    clearBtn.addEventListener('click', () => { q.value=''; document.querySelectorAll('.chip input:checked').forEach(i=>i.checked=false); applyFilters(); });
+
+    render(bakeries);
+
+    // Email stub (replace with provider)
+    document.getElementById('emailForm').addEventListener('submit', (e)=>{ e.preventDefault(); document.getElementById('emailThanks').style.display='block'; e.target.reset(); })
+
+    // Modal wiring
+    const listingModal = document.getElementById('listingModal');
+    const openButtons = ['open-listing','open-listing-hero','open-listing-cta'].map(id=>document.getElementById(id));
+    openButtons.forEach(btn=>btn && btn.addEventListener('click', ()=> listingModal.showModal()));
+    document.getElementById('listForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // TODO: swap with Tally/Typeform or your backend endpoint
+      document.getElementById('listThanks').style.display='block';
+      e.target.reset();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
